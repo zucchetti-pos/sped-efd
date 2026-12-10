@@ -17,4 +17,14 @@ class Z0100Test extends TestCase
 
         $this->assertEquals('|0100||||VL1J4ZDW000163||||||||||', (string) $element);
     }
+
+    public function testZ0100WithShortCrc()
+    {
+        $std = new stdClass();
+        $std->CRC = '038944';
+
+        $element = new Z0100($std);
+
+        $this->assertEquals('|0100|||038944|||||||||||', (string) $element);
+    }
 }
