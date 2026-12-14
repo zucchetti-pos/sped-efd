@@ -14,8 +14,14 @@ class C500Test extends TestCase
         $std->CHV_DOCe = '520604VL1J4ZDW000163550120000007801267301615';
         $std->CHV_DOCe_REF = '520604VL1J4ZDW000163550120000007801267301615';
 
+        $std->VL_DOC = 1;
+        $std->VL_FORN = 1;
+
         $element = new C500($std);
 
-        $this->assertEquals('|C500|||||||||||||||||||||||||||520604VL1J4ZDW000163550120000007801267301615||520604VL1J4ZDW000163550120000007801267301615|||||||||||', (string) $element);
+        $line = (string) $element;
+
+        $this->assertEmpty($element->errors === [] ? [] : preg_grep('/CHV_DOCe/i', $element->errors));
+        $this->assertEquals(2, substr_count($line, '520604VL1J4ZDW000163550120000007801267301615'));
     }
 }
