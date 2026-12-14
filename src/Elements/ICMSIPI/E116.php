@@ -95,10 +95,6 @@ class E116 extends Element
         $this->postValidation();
     }
 
-    /**
-     * Regra do fork: o webserver envia os campos de processo como string vazia,
-     * por isso a verificação usa empty() e não isset() como no upstream.
-     */
     public function postValidation()
     {
         /*

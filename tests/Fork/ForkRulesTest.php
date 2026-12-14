@@ -7,13 +7,6 @@ use NFePHP\EFD\Blocks\ICMSIPI\BlockE;
 use PHPUnit\Framework\TestCase;
 use stdClass;
 
-/**
- * Regras específicas do fork zucchetti-pos.
- *
- * Os elementos são criados com a vigência do bloco, como na geração real, para que os
- * JSONs de storage/layouts (que sobrepõem as regras da classe) também sejam verificados.
- * Se um sync com o nfephp-org sobrescrever alguma regra, este teste falha.
- */
 final class ForkRulesTest extends TestCase
 {
     private const CNPJ = '12ABC34501DE35';
@@ -58,8 +51,6 @@ final class ForkRulesTest extends TestCase
     }
 
     /**
-     * O webserver envia os dados de processo como string vazia quando não há processo.
-     *
      * @dataProvider paymentRegisters
      */
     public function testPaymentWithEmptyProcessFieldsIsAccepted(string $register): void
@@ -88,22 +79,22 @@ final class ForkRulesTest extends TestCase
         (new Block0())->z0100((object) ['CRC' => str_repeat('1', 16)]);
     }
 
-    /**
-     * @return string[] erros do elemento que se referem ao campo informado
-     */
     private function errorsOf(string $register, string $field, ?string $value): array
     {
-        $vigencia = new \ReflectionProperty(Block0::class, 'vigencia');
-        $vigencia->setAccessible(true);
-
         $std = new stdClass();
         $std->{$field} = $value;
         $std->VL_DOC = 1;
         $std->VL_FORN = 1;
 
-        $class = 'NFePHP\\EFD\\Elements\\ICMSIPI\\' . $register;
-        $element = @new $class($std, $vigencia->getValue(new Block0()));
+        $letter = $register[0] === 'Z' ? '0' : $register[0];
+        $block = 'NFePHP\\EFD\\Blocks\\ICMSIPI\\Block' . $letter;
 
-        return array_values(preg_grep('/campo: ' . $field . '\b/i', $element->errors));
+        try {
+            @(new $block())->{strtolower($register)}($std);
+        } catch (\InvalidArgumentException $e) {
+            return array_values(preg_grep('/campo: ' . $field . '\b/i', explode("\n", $e->getMessage())));
+        }
+
+        return [];
     }
 }

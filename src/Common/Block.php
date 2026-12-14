@@ -64,7 +64,6 @@ abstract class Block implements BlockInterface
             throw new \Exception("Sem dados passados para o método [$name].");
         }
         $elclass = new $className($arguments[0], $this->vigencia ?? null);
-        //regra do fork: registro inválido interrompe a geração em vez de ir para o arquivo
         if (!empty($elclass->errors)) {
             throw new \InvalidArgumentException(implode("\n", $elclass->errors));
         }
