@@ -15,7 +15,7 @@
     },
     "CRC": {
         "type": "string",
-        "regex": "^.{8,15}$",
+        "regex": "^.{0,15}$",
         "required": true,
         "info": "N\u00famero   de   inscri\u00e7\u00e3o   do   contabilista   no   Conselho Regional de Contabilidade",
         "format": ""
