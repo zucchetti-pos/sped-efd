@@ -12,9 +12,10 @@ class C460Test extends TestCase
     {
         $std = new stdClass();
         $std->CPF_CNPJ = 'VL1J4ZDW000163';
+        $std->VL_DOC = 1;
 
         $element = new C460($std);
 
-        $this->assertEquals('|C460||||||||VL1J4ZDW000163||', (string) $element);
+        $this->assertEquals('|C460|||||1,00|||VL1J4ZDW000163||', (string) $element);
     }
 }

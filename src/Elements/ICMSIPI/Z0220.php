@@ -3,8 +3,7 @@
 namespace NFePHP\EFD\Elements\ICMSIPI;
 
 use NFePHP\EFD\Common\Element;
-use NFePHP\EFD\Common\ElementInterface;
-use \stdClass;
+use stdClass;
 
 /**
  * Elemento 0220 do Bloco 0
@@ -29,12 +28,12 @@ use \stdClass;
  * NOTA: usada a letra Z no nome da Classe pois os nomes não podem ser exclusivamente
  * numeréricos e também para não confundir os com elementos do bloco B
  */
-class Z0220 extends Element implements ElementInterface
+class Z0220 extends Element
 {
     const REG = '0220';
     const LEVEL = 3;
     const PARENT = '0200';
-    
+
     protected $parameters = [
         'UNID_CONV' => [
             'type'     => 'string',
@@ -53,22 +52,25 @@ class Z0220 extends Element implements ElementInterface
                 . 'no inventário.',
             'format'   => '15v6'
         ],
-        'COD_BARRA' => [
+        "COD_BARRA" => [
             'type'     => 'string',
-            'regex'    => '^(SEM GTIN)|([0-9]{8,14}|\-)$',
+            'regex'    => '^([0-9]{8}|[0-9]{12,14})$',
             'required' => false,
-            'info'     => 'Representação alfanumérico do código de barra do produto, se houver',
+            'info'     => 'informar o código GTIN-8, GTIN-12, GTIN-13 ou GTIN-14 da unidade comercial',
             'format'   => ''
-        ]
+        ],
     ];
-    
+
     /**
      * Constructor
      * @param stdClass $std
+     * @param stdClass $vigencia
      */
-    public function __construct(stdClass $std)
+    public function __construct(stdClass $std, stdClass $vigencia = null)
     {
-        parent::__construct(self::REG);
+        parent::__construct(self::REG, $vigencia);
+        $this->replaceParams( self::REG);
         $this->std = $this->standarize($std);
+        $this->postValidation();
     }
 }

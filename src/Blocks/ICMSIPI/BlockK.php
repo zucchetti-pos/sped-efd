@@ -4,7 +4,6 @@ namespace NFePHP\EFD\Blocks\ICMSIPI;
 
 use NFePHP\EFD\Elements\ICMSIPI as Elements;
 use NFePHP\EFD\Common\Block;
-use NFePHP\EFD\Common\BlockInterface;
 
 /**
  * Classe constutora do bloco K
@@ -35,10 +34,10 @@ use NFePHP\EFD\Common\BlockInterface;
  * @method Elements\K301 k301(\stdClass $std) Constructor element K301
  * @method Elements\K302 k302(\stdClass $std) Constructor element K302
  */
-final class BlockK extends Block implements BlockInterface
+final class BlockK extends Block
 {
     const TOTAL = 'K990';
-    
+
     public $elements = [
         'k001' => ['class' => Elements\K001::class, 'level' => 1, 'type' => 'single'],
         'k010' => ['class' => Elements\K010::class, 'level' => 2, 'type' => 'single'],
@@ -63,9 +62,11 @@ final class BlockK extends Block implements BlockInterface
         'k301' => ['class' => Elements\K301::class, 'level' => 4, 'type' => 'multiple'],
         'k302' => ['class' => Elements\K302::class, 'level' => 4, 'type' => 'multiple'],
     ];
-    
-    public function __construct()
+
+    public function __construct(string $layout = null)
     {
-        parent::__construct(self::TOTAL);
+        $this->grupo = 'ICMSIPI';
+        parent::__construct($layout);
+        $this->elementTotal = 'K990';
     }
 }

@@ -3,10 +3,9 @@
 namespace NFePHP\EFD\Elements\ICMSIPI;
 
 use NFePHP\EFD\Common\Element;
-use NFePHP\EFD\Common\ElementInterface;
-use \stdClass;
+use stdClass;
 
-class E113 extends Element implements ElementInterface
+class E113 extends Element
 {
     const REG = 'E113';
     const LEVEL = 5;
@@ -18,8 +17,8 @@ class E113 extends Element implements ElementInterface
             'regex'    => '^.{1,60}$',
             'required' => true,
             'info'     => 'Código do participante (campo 02 do Registro 0150):'
-                . '- do emitente do documento ou do remetente das mercadorias, no caso de entradas;'
-                . '- do adquirente, no caso de saídas',
+            .'- do emitente do documento ou do remetente das mercadorias, no caso de entradas;'
+            .'- do adquirente, no caso de saídas',
             'format'   => ''
         ],
         'COD_MOD' => [
@@ -54,7 +53,7 @@ class E113 extends Element implements ElementInterface
             'type'     => 'integer',
             'regex'    => '^(0[1-9]|[1-2][0-9]|31(?!(?:0[2469]|11))|30(?!02))(0[1-9]|1[0-2])([12]\d{3})$',
             'required' => true,
-            'info'     => 'Data da emissão do documento fiscal',
+            'info'     => 'Data da emissão do documento fiscal'                  ,
             'format'   => ''
         ],
         'COD_ITEM' => [
@@ -71,7 +70,7 @@ class E113 extends Element implements ElementInterface
             'info'     => 'Valor do ajuste para a operação/item',
             'format'   => '15v2'
         ],
-        'CHV_DOCE' => [
+        'CHV_DOCE' => [ // CHV_DOCe
             'type'     => 'string',
             'regex'    => '^[0-9A-Z]{44}$',
             'required' => false,
@@ -82,11 +81,14 @@ class E113 extends Element implements ElementInterface
 
     /**
      * Constructor
-     * @param \stdClass $std
+     * @param stdClass $std
+     * @param stdClass $vigencia
      */
-    public function __construct(\stdClass $std)
+    public function __construct(stdClass $std, stdClass $vigencia = null)
     {
-        parent::__construct(self::REG);
+        parent::__construct(self::REG, $vigencia);
+        $this->replaceParams( self::REG);
         $this->std = $this->standarize($std);
+        $this->postValidation();
     }
 }

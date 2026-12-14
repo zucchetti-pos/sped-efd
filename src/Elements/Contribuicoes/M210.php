@@ -3,10 +3,9 @@
 namespace NFePHP\EFD\Elements\Contribuicoes;
 
 use NFePHP\EFD\Common\Element;
-use NFePHP\EFD\Common\ElementInterface;
-use \stdClass;
+use stdClass;
 
-class M210 extends Element implements ElementInterface
+class M210 extends Element
 {
     const REG = 'M210';
     const LEVEL = 3;
@@ -32,6 +31,30 @@ class M210 extends Element implements ElementInterface
             'regex' => '^\d+(\.\d*)?|\.\d+$',
             'required' => false,
             'info' => 'Valor da Base de Cálculo da Contribuição ',
+            'format' => '15v2'
+        ],
+        'VL_AJUS_ACRES_BC_PIS' => [
+            'type' => 'numeric',
+            'regex' => '^\d+(\.\d*)?|\.\d+$',
+            'required' => false,
+            'info' => 'Valor do total dos ajustes de acréscimo da base de cálculo '
+                .'da contribuição a que se refere o Campo 04 ',
+            'format' => '15v2'
+        ],
+        'VL_AJUS_REDUC_BC_PIS' => [
+            'type' => 'numeric',
+            'regex' => '^\d+(\.\d*)?|\.\d+$',
+            'required' => false,
+            'info' => 'Valor do total dos ajustes de redução da base de '
+                . 'cálculo da contribuição a que se refere o Campo 04',
+            'format' => '15v2'
+        ],
+        'VL_BC_CONT_AJUS' => [
+            'type' => 'numeric',
+            'regex' => '^\d+(\.\d*)?|\.\d+$',
+            'required' => false,
+            'info' => 'Valor da Base de Cálculo da Contribuição, após os '
+                . 'ajustes. (Campo 07 = Campo 04 + Campo 05 - Campo 06)',
             'format' => '15v2'
         ],
         'ALIQ_PIS' => [
@@ -102,11 +125,14 @@ class M210 extends Element implements ElementInterface
 
     /**
      * Constructor
-     * @param \stdClass $std
+     * @param stdClass $std
+     * @param stdClass $vigencia
      */
-    public function __construct(\stdClass $std)
+    public function __construct(stdClass $std, stdClass $vigencia = null)
     {
-        parent::__construct(self::REG);
+        parent::__construct(self::REG, $vigencia);
+        $this->replaceParams( self::REG);
         $this->std = $this->standarize($std);
+        $this->postValidation();
     }
 }
