@@ -48,7 +48,7 @@ class H005 extends Element
         ],
         'MOT_INV' => [
             'type'     => 'string',
-            'regex'    => '^(0[1-5]{1})$',
+            'regex'    => '^(0[1-6]{1})$',
             'required' => true,
             'info'     => 'Informe o motivo do Inventário: '
             . '01 – No final no período; '

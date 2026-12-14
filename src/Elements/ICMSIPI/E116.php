@@ -14,7 +14,7 @@ class E116 extends Element
     protected $parameters = [
         'COD_OR' => [
             'type'     => 'string',
-            'regex'    => '^[000|003|004|005|006|090]+$',
+            'regex'    => '^[000|001|002|003|004|005|006|090|999]+$',
             'required' => true,
             'info'     => 'Código da obrigação a recolher, conforme a Tabela 5.4',
             'format'   => ''
@@ -95,19 +95,19 @@ class E116 extends Element
         $this->postValidation();
     }
 
+    /**
+     * Regra do fork: o webserver envia os campos de processo como string vazia,
+     * por isso a verificação usa empty() e não isset() como no upstream.
+     */
     public function postValidation()
     {
         /*
          * Campo 06 (NUM_PROC) Validação: se este campo estiver preenchido, os campos
          * IND_PROC e PROC também devem estar preenchidos.
          */
-        if (!empty($this->std->num_proc) && (!isset($this->std->ind_proc) || !isset($this->std->proc))) {
+        if (!empty($this->std->num_proc) && (($this->std->ind_proc != '0' && empty($this->std->ind_proc)) || empty($this->std->proc))) {
             $this->errors[] = "[" . self::REG . "] Se o campo NUM_PROC estiver preenchido, "
                 . "os campos IND_PROC e PROC também devem estar preenchidos.";
-        }
-        if (empty($this->std->num_proc) && (isset($this->std->ind_proc) || isset($this->std->proc))) {
-            $this->errors[] = "[" . self::REG . "] Se o campo NUM_PROC não estiver preenchido, "
-                . "os campos IND_PROC e PROC não deverão estar preenchidos.";
         }
     }
 }

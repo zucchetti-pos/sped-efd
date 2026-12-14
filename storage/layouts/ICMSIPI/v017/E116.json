@@ -1,7 +1,7 @@
 {
     "COD_OR": {
         "type": "string",
-        "regex": "^[000|003|004|005|006|090]+$",
+        "regex": "^[000|001|002|003|004|005|006|090|999]+$",
         "required": true,
         "info": "Co\u0301digo da obrigac\u0327a\u0303o a recolher, conforme a Tabela 5.4",
         "format": ""
