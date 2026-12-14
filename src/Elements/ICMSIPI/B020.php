@@ -68,8 +68,8 @@ class B020 extends Element
             'format'   => ''
         ],
         'CHV_NFE' => [
-            'type'     => 'numeric',
-            'regex'    => '^([0-9]{44})?$',
+            'type'     => 'string',
+            'regex'    => '^([0-9A-Z]{44})?$',
             'required' => false,
             'info'     => 'Chave da Nota Fiscal Eletrônica',
             'format'   => ''

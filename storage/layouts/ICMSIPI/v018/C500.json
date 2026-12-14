@@ -182,8 +182,8 @@
         "format": ""
     },
     "CHV_DOCe": {
-        "type": "numeric",
-        "regex": "^[0-9]{44}$",
+        "type": "string",
+        "regex": "^[0-9A-Z]{44}$",
         "required": false,
         "info": "Chave da Nota Fiscal de Energia El\u00e9trica Eletr\u00f4nica",
         "format": ""
@@ -196,8 +196,8 @@
         "format": ""
     },
     "CHV_DOCe_REF": {
-        "type": "numeric",
-        "regex": "^[0-9]{44}$",
+        "type": "string",
+        "regex": "^[0-9A-Z]{44}$",
         "required": false,
         "info": "Chave da nota referenciada, substitu\u00edda.",
         "format": ""

@@ -53,8 +53,8 @@ class G130 extends Element
             'format' => ''
         ],
         'CHV_NFE_CTE' => [
-            'type' => 'numeric',
-            'regex' => '^([0-9]{44})?$',
+            'type' => 'string',
+            'regex' => '^([0-9A-Z]{44})?$',
             'required' => false,
             'info' => 'Chave do documento fiscal eletrônico ',
             'format' => ''

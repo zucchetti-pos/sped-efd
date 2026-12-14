@@ -77,8 +77,8 @@ class C176 extends Element
             'format' => '15v2'
         ],
         'CHAVE_NFE_ULT_E' => [
-            'type' => 'numeric',
-            'regex' => '^([0-9]{44})?$',
+            'type' => 'string',
+            'regex' => '^([0-9A-Z]{44})?$',
             'required' => false,
             'info' => 'Número completo da chave da NFe relativo à última entrada',
             'format' => ''
@@ -148,8 +148,8 @@ class C176 extends Element
             'format' => ''
         ],
         'CHAVE_NFE_RET' => [
-            'type' => 'numeric',
-            'regex' => '^([0-9]{44})?$',
+            'type' => 'string',
+            'regex' => '^([0-9A-Z]{44})?$',
             'required' => false,
             'info' => 'Número completo da chave da NF-e emitida pelo substituto',
             'format' => ''

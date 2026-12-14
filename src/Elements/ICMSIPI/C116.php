@@ -28,8 +28,8 @@ class C116 extends Element
             'format' => ''
         ],
         'CHV_CFE' => [
-            'type' => 'numeric',
-            'regex' => '^([0-9]{44})?$',
+            'type' => 'string',
+            'regex' => '^([0-9A-Z]{44})?$',
             'required' => false,
             'info' => 'Chave do Cupom Fiscal Eletrônico',
             'format' => ''

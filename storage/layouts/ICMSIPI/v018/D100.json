@@ -56,8 +56,8 @@
         "format": ""
     },
     "CHV_CTE": {
-        "type": "numeric",
-        "regex": "^[0-9]{44}$",
+        "type": "string",
+        "regex": "^[0-9A-Z]{44}$",
         "required": false,
         "info": "Chave do Conhecimento de Transporte Eletr\u00f4nico ou do Bilhete de Passagem Eletr\u00f4nico",
         "format": ""
@@ -84,8 +84,8 @@
         "format": ""
     },
     "CHV_CTE_REF": {
-        "type": "numeric",
-        "regex": "^[0-9]{44}$",
+        "type": "string",
+        "regex": "^[0-9A-Z]{44}$",
         "required": false,
         "info": "Chave do CT-e de refer\u00eancia",
         "format": ""

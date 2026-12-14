@@ -49,8 +49,8 @@
         "format": ""
     },
     "CHV_NFE": {
-        "type": "numeric",
-        "regex": "^([0-9]{44})?$",
+        "type": "string",
+        "regex": "^([0-9A-Z]{44})?$",
         "required": false,
         "info": "Chave da Nota Fiscal Eletr\u00f4nica ",
         "format": ""
@@ -141,7 +141,7 @@
     },
     "CNPJ": {
         "type": "string",
-        "regex": "^[0-9]{14}$",
+        "regex": "^[0-9A-Z]{14}$",
         "required": false,
         "info": "CNPJ do estabelecimento gerador do cr\u00e9dito extempor\u00e2neo (Campo 04 do Registro 0140) ",
         "format": ""
